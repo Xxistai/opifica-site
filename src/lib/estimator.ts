@@ -100,7 +100,7 @@ export function formatCurrency(value: number, symbol: string): string {
 export function validateImageFile(file: { type: string; size: number }): string | null {
   const { acceptedTypes, maxBytes } = VALUE_ESTIMATOR_CONFIG.upload;
   if (!(acceptedTypes as readonly string[]).includes(file.type)) {
-    return "That format is not supported. Please use a JPG, PNG or WebP image.";
+    return "That format is not supported. Please use a JPG or PNG image.";
   }
   if (file.size > maxBytes) {
     return "That file is larger than 10 MB. Please choose a smaller image.";

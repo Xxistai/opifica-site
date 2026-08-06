@@ -34,10 +34,16 @@ const FINISHES: FinishOption[] = [
   },
 ];
 
-const MAX_BYTES = 12 * 1024 * 1024;
+const MAX_BYTES = 9 * 1024 * 1024; // Studio pipeline upload limit
 const HARD_MIN_LONG_EDGE = 400; // Reject only genuinely unusable thumbnails
 const SOFT_MIN_LONG_EDGE = 1200; // Below this we warn but still accept
-const ACCEPT = "image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif";
+const ACCEPT = "image/jpeg,image/png,.jpg,.jpeg,.png";
+
+// Canonical OPIFICA Studio image-processing service. The original photograph
+// is uploaded here directly (full resolution), then the site's /api/photograph
+// gateway runs the same Clean Catalog pipeline the Studio app uses.
+const STUDIO_API_BASE =
+  (import.meta.env.VITE_STUDIO_API_BASE as string | undefined) ?? "https://canary-api.fly.dev";
 
 const PROCESSING_STAGES = [
   "Preparing your photograph",
@@ -105,38 +111,19 @@ export function TryOpifica() {
       const type = file.type;
 
       if (file.size > MAX_BYTES) {
-        setValidationError("This image is larger than 12 MB. Please choose a smaller file.");
+        setValidationError("This image is larger than 9 MB. Please choose a smaller file.");
         track("upload_failed", { reason: "too_large" });
         return;
       }
 
-      const isHeic =
-        type === "image/heic" ||
-        type === "image/heif" ||
-        /\.heic$|\.heif$/i.test(name);
+      const blob: Blob = file;
+      const mimeType: string = type || "image/jpeg";
 
-      let blob: Blob = file;
-      let mimeType: string = type || "image/jpeg";
-
-      if (isHeic) {
-        try {
-          const heic2any = (await import("heic2any")).default;
-          const converted = (await heic2any({
-            blob: file,
-            toType: "image/jpeg",
-            quality: 0.92,
-          })) as Blob;
-          blob = converted;
-          mimeType = "image/jpeg";
-        } catch {
-          setValidationError(
-            "This iPhone HEIC file could not be read on this device. Try exporting it as JPG.",
-          );
-          track("upload_failed", { reason: "heic_decode" });
-          return;
-        }
-      } else if (!/^image\/(jpeg|png|webp)$/.test(mimeType)) {
-        setValidationError("Please upload a JPG, PNG, WebP or iPhone HEIC image.");
+      const isJpegOrPng = type
+        ? /^image\/(jpeg|png)$/.test(type)
+        : /\.(jpe?g|png)$/i.test(name);
+      if (!isJpegOrPng) {
+        setValidationError("Please upload a PNG or JPEG photograph.");
         track("upload_failed", { reason: "unsupported_type" });
         return;
       }
@@ -254,7 +241,9 @@ export function TryOpifica() {
     setErrorMessage(null);
     track("generation_started", { finish, isExample });
 
-    const stepInterval = reduced ? 400 : 900;
+    // The canonical Studio pipeline (plate → composition → validation → retries)
+    // takes noticeably longer than a single model call, so pace real jobs slower.
+    const stepInterval = reduced ? 400 : isExample ? 900 : 2600;
     let currentStep = 0;
     const advance = () => {
       currentStep += 1;
@@ -283,28 +272,51 @@ export function TryOpifica() {
 
     abortRef.current = new AbortController();
     try {
+      // STEP A — upload the ORIGINAL photograph (full resolution, no client-side
+      // re-encoding) directly to the canonical Studio service.
+      const form = new FormData();
+      form.append("file", uploaded.blob, uploaded.filename || "photograph.jpg");
+      form.append("kind", "upload");
+      const upResp = await fetch(`${STUDIO_API_BASE}/api/upload`, {
+        method: "POST",
+        body: form,
+        signal: abortRef.current.signal,
+      });
+      const upData = (await upResp.json().catch(() => ({}))) as { id?: string; detail?: string };
+      if (!upResp.ok || !upData.id) {
+        if (stageTimerRef.current) window.clearTimeout(stageTimerRef.current);
+        setErrorMessage(
+          "Your photograph could not be uploaded. Please check your connection and try again.",
+        );
+        setStage("error");
+        track("generation_failed", { finish, step: "upload", status: upResp.status });
+        announce("Upload failed. See the message below.");
+        return;
+      }
+
+      // STEP B — run the canonical Studio pipeline via the site's rate-limited
+      // gateway. This is the same Clean Catalog system the OPIFICA app uses.
       const resp = await fetch(`${import.meta.env.VITE_API_BASE ?? ""}/api/photograph`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         signal: abortRef.current.signal,
         body: JSON.stringify({
-          image_base64: uploaded.base64,
-          mime_type: uploaded.mimeType,
+          source_id: upData.id,
           finish,
         }),
       });
 
-      if (stageTimerRef.current) window.clearTimeout(stageTimerRef.current);
-
       const data = (await resp.json().catch(() => ({}))) as {
         ok?: boolean;
-        image_base64?: string;
+        result_url?: string;
         mime_type?: string;
+        pipeline_version?: string;
         error?: string;
         message?: string;
       };
 
-      if (!resp.ok || !data.ok || !data.image_base64) {
+      if (!resp.ok || !data.ok || !data.result_url) {
+        if (stageTimerRef.current) window.clearTimeout(stageTimerRef.current);
         const msg =
           data.message ||
           "We could not produce a result from this photograph. Please try a clearer, sharper photograph with the complete piece visible. No altered result has been published.";
@@ -315,8 +327,21 @@ export function TryOpifica() {
         return;
       }
 
-      const outMime = data.mime_type || "image/png";
-      const outUrl = `data:${outMime};base64,${data.image_base64}`;
+      // STEP C — fully load the finished asset BEFORE revealing the result.
+      // If delivery fails, retry once, then report an honest delivery error.
+      let outUrl = await preloadImage(data.result_url);
+      if (!outUrl) outUrl = await preloadImage(data.result_url);
+      if (stageTimerRef.current) window.clearTimeout(stageTimerRef.current);
+      if (!outUrl) {
+        setErrorMessage(
+          "Your photograph was processed, but the finished image could not be delivered to your browser. Please try again.",
+        );
+        setStage("error");
+        track("generation_failed", { finish, step: "delivery" });
+        announce("Delivery failed. See the message below.");
+        return;
+      }
+
       setResultUrl(outUrl);
       setResultLabel(finish);
       setProcessStep(PROCESSING_STAGES.length - 1);
@@ -357,7 +382,7 @@ export function TryOpifica() {
     track("sample_downloaded", { finish: resultLabel });
     const a = document.createElement("a");
     a.href = resultUrl;
-    a.download = `opifica-${resultLabel}-sample.${resultUrl.startsWith("data:image/png") ? "png" : resultUrl.includes(".webp") ? "webp" : "jpg"}`;
+    a.download = `opifica-${resultLabel}-sample.${resultUrl.includes(".webp") ? "webp" : "png"}`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -442,7 +467,7 @@ export function TryOpifica() {
                       Upload your jewellery photo
                     </label>
                     <p id="opifica-upload-hint" className="mt-3 text-[12px] uppercase tracking-[0.14em] text-muted-graphite">
-                      JPG · PNG · WebP · HEIC — Maximum 12 MB
+                      JPG · PNG — Maximum 9 MB
                     </p>
                     <p className="mt-3 text-[12px] text-muted-graphite">Drag and drop, or click to browse.</p>
                     <div className="mt-6">
@@ -583,7 +608,7 @@ export function TryOpifica() {
                 <span aria-hidden>→</span>
               </button>
               <p className="mt-3 text-[12px] text-muted-graphite">
-                Your image is processed by our AI provider (Google Gemini) and is not stored by OPIFICA.
+                Your photograph is processed by the same OPIFICA Studio pipeline used in the app.
                 Results shown here are refined by AI — always confirm final imagery in OPIFICA Studio.
               </p>
             </div>
@@ -971,6 +996,32 @@ async function blobToDataURL(blob: Blob): Promise<string> {
     fr.onerror = () => reject(new Error("read_failed"));
     fr.readAsDataURL(blob);
   });
+}
+
+/**
+ * Fully download and decode a finished asset before it is shown. Returns a
+ * local object URL on success, or null if the asset could not be delivered.
+ */
+async function preloadImage(url: string): Promise<string | null> {
+  try {
+    const resp = await fetch(url);
+    if (!resp.ok) return null;
+    const blob = await resp.blob();
+    const objectUrl = URL.createObjectURL(blob);
+    const ok = await new Promise<boolean>((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(true);
+      img.onerror = () => resolve(false);
+      img.src = objectUrl;
+    });
+    if (!ok) {
+      URL.revokeObjectURL(objectUrl);
+      return null;
+    }
+    return objectUrl;
+  } catch {
+    return null;
+  }
 }
 
 async function getImageDimensions(

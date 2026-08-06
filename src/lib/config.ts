@@ -195,9 +195,9 @@ export const VALUE_ESTIMATOR_CONFIG = {
   defaultCurrency: "USD",
   upload: {
     label: "Upload your target image",
-    helper: "JPG, PNG or WebP · Maximum 10 MB",
+    helper: "JPG or PNG · Maximum 10 MB",
     maxBytes: 10 * 1024 * 1024,
-    acceptedTypes: ["image/jpeg", "image/png", "image/webp"],
+    acceptedTypes: ["image/jpeg", "image/png"],
     exampleSrc: "./assets/generated/hero-before-yellow.webp",
     exampleAlt: "Example everyday phone photograph of a yellow-diamond ring",
     privacyLine:
