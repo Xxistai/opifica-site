@@ -283,7 +283,7 @@ export function TryOpifica() {
 
     abortRef.current = new AbortController();
     try {
-      const resp = await fetch("/api/photograph", {
+      const resp = await fetch(`${import.meta.env.VITE_API_BASE ?? ""}/api/photograph`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         signal: abortRef.current.signal,
