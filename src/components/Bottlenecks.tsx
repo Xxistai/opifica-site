@@ -8,7 +8,7 @@ import { CompareSlider } from "./CompareSlider";
  * SECTION 3 — Three creative bottlenecks.
  * One continuous visual story with three chapters — Photography, Design,
  * Digital Marketing — followed by the transition reveal that pulls all
- * three paths into one OPIFICA project.
+ * three paths into one OPIFIC project.
  */
 
 const EQUIPMENT = ["Lighting rig", "Macro lens", "Light tent", "Tether station", "Retouch suite"];
@@ -40,7 +40,7 @@ function ChapterShell({
           </p>
         </Reveal>
         <Reveal delay={0.16}>
-          <p className="eyebrow !text-[10.5px] text-champagne/80">The OPIFICA answer</p>
+          <p className="eyebrow !text-[10.5px] text-champagne/80">The OPIFIC answer</p>
           <p className="mt-3 max-w-[46ch] text-[16px] leading-[1.65] text-ivory/80">
             {chapter.answer}
           </p>
@@ -74,7 +74,7 @@ function EquipmentCollapse() {
   }, [inView, reduced]);
 
   return (
-    <div ref={ref} aria-label="The conventional studio set-up, collapsed away by OPIFICA">
+    <div ref={ref} aria-label="The conventional studio set-up, collapsed away by OPIFIC">
       <p className="eyebrow !text-[10.5px] text-ivory/40">What this shot normally requires</p>
       <div className="relative mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
         {EQUIPMENT.map((item, i) => (
@@ -157,7 +157,7 @@ function OutputsGrid() {
   const outputs = [
     {
       src: "./assets/generated/studio-master-yellow.webp",
-      alt: "Controlled OPIFICA studio master of the approved yellow-diamond ring",
+      alt: "Controlled OPIFIC studio master of the approved yellow-diamond ring",
       label: "Studio master",
       frame: false,
     },
@@ -288,7 +288,7 @@ function TransitionReveal() {
             style={{ transition: reduced ? "none" : "opacity 0.5s ease 1.4s" }}
           />
         </svg>
-        <p className="eyebrow mt-5 !text-[11.5px] text-champagne-hi">One OPIFICA project</p>
+        <p className="eyebrow mt-5 !text-[11.5px] text-champagne-hi">One OPIFIC project</p>
       </div>
     </div>
   );
@@ -318,8 +318,8 @@ export function Bottlenecks() {
               problem:
                 "Jewellery is difficult to photograph. Lighting, reflections, equipment, setup and retouching quickly turn one image into an expensive production.",
               answer:
-                "Start with an iPhone and the piece. Photograph it wherever you are, then use OPIFICA to direct the light, background and finish into a professional-looking result in seconds.",
-              bigLine: "An iPhone. The piece. Opifica.",
+                "Start with an iPhone and the piece. Photograph it wherever you are, then use OPIFIC to direct the light, background and finish into a professional-looking result in seconds.",
+              bigLine: "An iPhone. The piece. Opific.",
             }}
           >
             <div className="grid gap-8 md:grid-cols-12">
@@ -341,7 +341,7 @@ export function Bottlenecks() {
               problem:
                 "Inspiration is scattered. New concepts take time to explain. A promising sketch may never become visible enough to develop, share or sell.",
               answer:
-                "Research new directions, work from an image that inspires you, explore a new concept or sketch exactly what is in your head. OPIFICA helps turn the starting point into something you can see, refine and present.",
+                "Research new directions, work from an image that inspires you, explore a new concept or sketch exactly what is in your head. OPIFIC helps turn the starting point into something you can see, refine and present.",
               bigLine: "Find it. Sketch it. Shape it. See it.",
             }}
           >
@@ -382,11 +382,11 @@ export function Bottlenecks() {
                   />
                   <figcaption className="mt-3">
                     <span className="eyebrow block !text-[9.5px] text-champagne/85">
-                      Step 2 — Give OPIFICA the idea
+                      Step 2 — Give OPIFIC the idea
                     </span>
                     <p className="mt-1.5 text-[13px] leading-relaxed text-ivory/60">
                       Upload your own drawing in Sketch, or describe the
-                      concept in Create. OPIFICA turns it into realistic
+                      concept in Create. OPIFIC turns it into realistic
                       design directions you can react to.
                     </p>
                   </figcaption>

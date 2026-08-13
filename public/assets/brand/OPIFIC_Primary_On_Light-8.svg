@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1001.00 250"><defs/><path id="mark" d="M 72,0 L 168,0 L 240,63 L 240,187 L 168,250 L 72,250 L 0,187 L 0,63 Z M 202 125 A 82 82 0 1 0 38 125 A 82 82 0 1 0 202 125 Z" fill="#070707" fill-rule="evenodd"/><g transform="translate(310.00 70.50) scale(1.00000)" fill="#070707">
+      <path d="M55 2 A53 52.5 0 1 0 55 107 A53 52.5 0 1 0 55 2 Z                M55 14 A41 40.5 0 1 1 55 95 A41 40.5 0 1 1 55 14 Z" fill-rule="evenodd"/>
+      <path d="M144 2 H184 C207 2 221 14 221 32 C221 50 207 62 185 62 H157 V106 H144 Z                M157 14 V50 H184 C199 50 208 43 208 32 C208 21 199 14 184 14 Z" fill-rule="evenodd"/>
+      <rect x="259" y="2" width="13" height="104"/>
+      <path d="M318 2 H382 V15 H331 V51 H369 V64 H331 V106 H318 Z"/>
+      <rect x="417" y="3" width="13" height="103"/>
+      <path d="M544 16.8 A45 52.5 0 1 0 544 92.2" fill="none" stroke="#070707" stroke-width="12.5" stroke-linecap="butt"/>
+      <circle cx="578.5" cy="98.5" r="8.5"/>
+      <path d="M632.5 45 A31 31 0 1 0 632.5 107 A31 31 0 1 0 632.5 45 Z                M632.5 56 A20 20 0 1 1 632.5 96 A20 20 0 1 1 632.5 56 Z" fill-rule="evenodd"/>
+      <rect x="652" y="45" width="11" height="62"/>
+      <circle cx="681.5" cy="29.5" r="7.5"/>
+      <rect x="677" y="46" width="10" height="60"/>
+    </g></svg>

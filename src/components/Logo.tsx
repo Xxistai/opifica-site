@@ -1,9 +1,10 @@
 /**
- * OPIFICA brand lockup — official artwork supplied by the brand team.
+ * OPIFIC brand lockup — derived from the official OPIFIC artwork after the
+ * rename to OPIFIC (final "A" glyph removed, ".ai" reflowed left).
  *
- * Geometry is taken verbatim from the delivered brand files:
- *   OPIFICA_Primary_*  (mark + wordmark lockup, viewBox 0 0 1130 250)
- *   OPIFICA_Primary_Faceted_On_Dark (faceted bezel mark variant)
+ * Geometry is taken from the brand files:
+ *   OPIFIC_Primary_*  (mark + wordmark lockup, viewBox 0 0 1001 250)
+ *   OPIFIC_Primary_Faceted_On_Dark (faceted bezel mark variant)
  * Source SVGs are preserved in public/assets/brand/.
  *
  * All flat variants use a single ink colour, so components render with
@@ -14,7 +15,7 @@
 const MARK_PATH =
   "M 72,0 L 168,0 L 240,63 L 240,187 L 168,250 L 72,250 L 0,187 L 0,63 Z M 202 125 A 82 82 0 1 0 38 125 A 82 82 0 1 0 202 125 Z";
 
-/** Faceted bezel variant — exact facet tones from OPIFICA_Primary_Faceted_On_Dark. */
+/** Faceted bezel variant — exact facet tones from OPIFIC_Primary_Faceted_On_Dark. */
 const FACETS: Array<[string, string]> = [
   ["M 72 0 L 168 0 L 149.7 48.0 A 82 82 0 0 0 90.3 48.0 Z", "#F5F0E7"],
   ["M 168 0 L 240 63 L 193.0 87.4 A 82 82 0 0 0 149.7 48.0 Z", "#EBE3D7"],
@@ -47,15 +48,14 @@ function LockupText() {
         strokeWidth="12.5"
         strokeLinecap="butt"
       />
-      <path d="M583 106 L626 2 H640 L679 106 H665 L633 20 L598 106 Z" />
-      <circle cx="707.5" cy="98.5" r="8.5" />
+      <circle cx="578.5" cy="98.5" r="8.5" />
       <path
-        d="M761.5 45 A31 31 0 1 0 761.5 107 A31 31 0 1 0 761.5 45 Z M761.5 56 A20 20 0 1 1 761.5 96 A20 20 0 1 1 761.5 56 Z"
+        d="M632.5 45 A31 31 0 1 0 632.5 107 A31 31 0 1 0 632.5 45 Z M632.5 56 A20 20 0 1 1 632.5 96 A20 20 0 1 1 632.5 56 Z"
         fillRule="evenodd"
       />
-      <rect x="781" y="45" width="11" height="62" />
-      <circle cx="810.5" cy="29.5" r="7.5" />
-      <rect x="806" y="46" width="10" height="60" />
+      <rect x="652" y="45" width="11" height="62" />
+      <circle cx="681.5" cy="29.5" r="7.5" />
+      <rect x="677" y="46" width="10" height="60" />
     </g>
   );
 }
@@ -74,7 +74,7 @@ export function Mark({
       viewBox="0 0 240 250"
       className={className}
       role="img"
-      aria-label={title ?? "OPIFICA mark"}
+      aria-label={title ?? "OPIFIC mark"}
     >
       {faceted ? (
         FACETS.map(([d, fill]) => <path key={d} d={d} fill={fill} />)
@@ -94,10 +94,10 @@ export function Wordmark({
 }) {
   return (
     <svg
-      viewBox="0 0 1130 250"
+      viewBox="0 0 1001 250"
       className={`h-[26px] w-auto ${className ?? ""}`}
       role="img"
-      aria-label="OPIFICA.ai"
+      aria-label="OPIFIC.ai"
     >
       {faceted ? (
         FACETS.map(([d, fill]) => <path key={d} d={d} fill={fill} />)

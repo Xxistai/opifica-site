@@ -7,7 +7,7 @@ const AFTER = "./assets/generated/hero-after-aligned.webp";
 /**
  * Draggable, keyboard-accessible before/after comparison.
  * `pos` is the divider position in % from the left — everything left of
- * the divider shows the raw phone photo, everything right the OPIFICA master.
+ * the divider shows the raw phone photo, everything right the OPIFIC master.
  */
 export function CompareSlider({
   interactionEvent = "hero_transformation_interacted",
@@ -100,12 +100,12 @@ export function CompareSlider({
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
       >
-        {/* After — the OPIFICA studio master (revealed first on load) */}
+        {/* After — the OPIFIC studio master (revealed first on load) */}
         <img
           src={AFTER}
           width={1400}
           height={1050}
-          alt="The same fancy yellow pear-cut diamond ring with a rose-cut diamond halo as a controlled OPIFICA studio master on warm ivory"
+          alt="The same fancy yellow pear-cut diamond ring with a rose-cut diamond halo as a controlled OPIFIC studio master on warm ivory"
           className="absolute inset-0 h-full w-full object-cover"
           draggable={false}
         />
@@ -139,7 +139,7 @@ export function CompareSlider({
           <button
             type="button"
             role="slider"
-            aria-label="Comparison divider — left of the line is the raw phone photo, right is the OPIFICA studio master"
+            aria-label="Comparison divider — left of the line is the raw phone photo, right is the OPIFIC studio master"
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.round(pos)}
@@ -161,7 +161,7 @@ export function CompareSlider({
           Everyday photo
         </span>
         <span className="eyebrow pointer-events-none absolute right-4 top-4 rounded-full border border-hair-dark bg-[rgba(9,9,9,0.55)] px-3 py-1.5 text-champagne-hi backdrop-blur-sm">
-          Opifica Studio
+          Opific Studio
         </span>
       </div>
 
@@ -195,12 +195,12 @@ export function CompareSlider({
             !showingBefore ? "bg-ivory text-obsidian" : "text-ivory/65"
           }`}
         >
-          Opifica
+          Opific
         </button>
       </div>
       <figcaption className="sr-only">
         Before and after comparison: a raw phone photograph of a fancy yellow pear-cut diamond ring with a
-        rose-cut diamond halo on dark leather, and the same ring finished as a controlled OPIFICA studio master
+        rose-cut diamond halo on dark leather, and the same ring finished as a controlled OPIFIC studio master
         on warm ivory.
       </figcaption>
     </figure>

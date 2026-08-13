@@ -18,7 +18,7 @@ const STRIP = [
   {
     src: "./assets/generated/hero-after-aligned.webp",
     tag: "Finished image",
-    alt: "The same ring as a finished OPIFICA studio image",
+    alt: "The same ring as a finished OPIFIC studio image",
   },
   {
     src: "./assets/generated/campaign-card-yellow.webp",
@@ -54,7 +54,7 @@ export function FinalCta() {
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mx-auto mt-7 max-w-[52ch] text-[17px] leading-[1.7] text-ivory/70 md:text-[19px]">
-            Start with an iPhone photo, a sketch or an idea. OPIFICA helps you turn it into
+            Start with an iPhone photo, a sketch or an idea. OPIFIC helps you turn it into
             professional creative work—all in one place.
           </p>
         </Reveal>
@@ -113,7 +113,7 @@ export function FinalCta() {
         </Reveal>
         <Reveal delay={0.28}>
           <p className="eyebrow mt-12 text-ivory/45 md:mt-14">
-            OPIFICA.ai — From concept to reality.
+            OPIFIC.ai — From concept to reality.
           </p>
         </Reveal>
       </div>

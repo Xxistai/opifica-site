@@ -3,7 +3,7 @@ import { useViewEvent } from "../lib/analytics";
 
 /**
  * Cost & time comparison — sits directly below the TryOpifica demo.
- * Purpose: after the visitor has seen OPIFICA transform their photograph,
+ * Purpose: after the visitor has seen OPIFIC transform their photograph,
  * show what the same finished image would cost in time and money three
  * other ways. All figures are indicative market ranges, sourced from
  * public 2025-2026 jewellery-photography rate cards.
@@ -53,7 +53,7 @@ const ROWS: Row[] = [
   },
   {
     id: "opifica",
-    label: "OPIFICA",
+    label: "OPIFIC",
     costPerImage: "≈ 10 credits",
     costTenPieces: "≈ 100 credits",
     timePerImage: "Under a minute",
@@ -75,7 +75,7 @@ export function CostComparison() {
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <div className="border-t border-hair-light" aria-hidden />
 
-        {/* Editorial header — same rhythm as Try OPIFICA above */}
+        {/* Editorial header — same rhythm as Try OPIFIC above */}
         <div className="mt-[64px] grid gap-8 md:mt-[96px] md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <Reveal>
@@ -94,7 +94,7 @@ export function CostComparison() {
           <Reveal delay={0.16} className="md:col-span-5">
             <p className="max-w-[52ch] text-[16px] leading-[1.65] text-graphite-muted md:text-[17px]">
               Indicative 2026 market rates for a single catalogue-ready jewellery
-              photograph. What you just saw with OPIFICA takes under a minute and
+              photograph. What you just saw with OPIFIC takes under a minute and
               costs roughly ten credits.
             </p>
           </Reveal>
@@ -288,7 +288,7 @@ export function CostComparison() {
         <Reveal>
           <p className="eyebrow mt-10 !text-[10.5px] text-graphite-muted md:mt-14">
             Ranges reflect published 2025-2026 jewellery-photography rate cards from freelance,
-            studio and in-house workflows worldwide. OPIFICA credit costs reflect one polished
+            studio and in-house workflows worldwide. OPIFIC credit costs reflect one polished
             product photograph on the standard plan.
           </p>
         </Reveal>

@@ -4,7 +4,7 @@ import { Reveal } from "../lib/Reveal";
 import { useViewEvent } from "../lib/analytics";
 
 /**
- * SECTION 4 — The one OPIFICA workflow.
+ * SECTION 4 — The one OPIFIC workflow.
  * One horizontal path (vertical on mobile) that moves the same jewellery
  * piece through Research → Design → Photograph → Market, standing on the
  * shared foundation of Projects · Briefs · Library.
@@ -23,14 +23,14 @@ const STAGES = [
     name: "Design",
     line: "Directions you can refine",
     src: "./assets/ui/ui-create-surprise.webp",
-    alt: "OPIFICA Create — concept brief, references and controls for generating jewellery variants",
+    alt: "OPIFIC Create — concept brief, references and controls for generating jewellery variants",
   },
   {
     id: "photograph",
     name: "Photograph",
     line: "The controlled product master",
     src: "./assets/generated/hero-after-yellow.webp",
-    alt: "The same piece as a controlled OPIFICA studio master",
+    alt: "The same piece as a controlled OPIFIC studio master",
   },
   {
     id: "market",
@@ -53,7 +53,7 @@ export function OneWorkflow() {
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <Reveal className="md:col-span-7">
-            <p className="eyebrow accent-on-light">Meet OPIFICA</p>
+            <p className="eyebrow accent-on-light">Meet OPIFIC</p>
             <h2 className="text-section mt-5 max-w-[20ch]">
               Your one-stop creative workflow{" "}
               <span className="serif-accent accent-on-light">for jewellery.</span>

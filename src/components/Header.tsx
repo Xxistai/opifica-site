@@ -45,7 +45,7 @@ export function Header() {
           scrolled ? "h-[64px]" : "h-[76px]"
         }`}
       >
-        <a href="#top" aria-label="OPIFICA.ai — home" className="text-[#F3EEE4]">
+        <a href="#top" aria-label="OPIFIC.ai — home" className="text-[#F3EEE4]">
           <Wordmark faceted className="h-[23px]" />
         </a>
 

@@ -2,7 +2,7 @@
 //
 // PARITY HOTFIX (clean_catalog_v1): this endpoint no longer runs its own
 // image-generation prompt. It is a thin, rate-limited gateway to the canonical
-// OPIFICA Studio pipeline (canary-api). The browser uploads the original
+// OPIFIC Studio pipeline (canary-api). The browser uploads the original
 // photograph directly to the Studio service (POST /api/upload) and then calls
 // this endpoint with the returned source asset id. This function:
 //
@@ -233,7 +233,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     res.status(429).json({
       error: "rate_limited",
       message:
-        "You have used today's complimentary transformations. Continue in OPIFICA to create more product images.",
+        "You have used today's complimentary transformations. Continue in OPIFIC to create more product images.",
       retry_after_sec: rl.retryAfterSec,
     });
     return;

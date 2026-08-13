@@ -7,7 +7,7 @@ const GROUPS: { title: string; links: { label: string; href: string; dialog?: bo
   {
     title: "Explore",
     links: [
-      { label: "Meet OPIFICA", href: "#how-it-works" },
+      { label: "Meet OPIFIC", href: "#how-it-works" },
       { label: "Value", href: "#value" },
       { label: "Pricing", href: "#pricing" },
     ],
@@ -39,7 +39,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <a href="#top" aria-label="OPIFICA.ai — back to top" className="text-[#F3EEE4]">
+            <a href="#top" aria-label="OPIFIC.ai — back to top" className="text-[#F3EEE4]">
               <Wordmark faceted className="h-[28px]" />
             </a>
             <p className="mt-5 max-w-[42ch] text-[15px] leading-[1.65] text-ivory/55">
@@ -78,7 +78,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-hair-dark pt-7">
-          <p className="text-[13px] text-ivory/40">© 2026 OPIFICA.ai</p>
+          <p className="text-[13px] text-ivory/40">© 2026 OPIFIC.ai</p>
           <a
             href={APP_URL}
             className="text-[13px] text-ivory/55 transition-colors hover:text-ivory"

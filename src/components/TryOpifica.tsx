@@ -39,7 +39,7 @@ const HARD_MIN_LONG_EDGE = 400; // Reject only genuinely unusable thumbnails
 const SOFT_MIN_LONG_EDGE = 1200; // Below this we warn but still accept
 const ACCEPT = "image/jpeg,image/png,.jpg,.jpeg,.png";
 
-// Canonical OPIFICA Studio image-processing service. The original photograph
+// Canonical OPIFIC Studio image-processing service. The original photograph
 // is uploaded here directly (full resolution), then the site's /api/photograph
 // gateway runs the same Clean Catalog pipeline the Studio app uses.
 const STUDIO_API_BASE =
@@ -295,7 +295,7 @@ export function TryOpifica() {
       }
 
       // STEP B — run the canonical Studio pipeline via the site's rate-limited
-      // gateway. This is the same Clean Catalog system the OPIFICA app uses.
+      // gateway. This is the same Clean Catalog system the OPIFIC app uses.
       const resp = await fetch(`${import.meta.env.VITE_API_BASE ?? ""}/api/photograph`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -382,7 +382,7 @@ export function TryOpifica() {
     track("sample_downloaded", { finish: resultLabel });
     const a = document.createElement("a");
     a.href = resultUrl;
-    a.download = `opifica-${resultLabel}-sample.${resultUrl.includes(".webp") ? "webp" : "png"}`;
+    a.download = `opific-${resultLabel}-sample.${resultUrl.includes(".webp") ? "webp" : "png"}`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -405,7 +405,7 @@ export function TryOpifica() {
         {/* Editorial two-column header */}
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <p className="eyebrow accent-on-light">Try OPIFICA</p>
+            <p className="eyebrow accent-on-light">Try OPIFIC</p>
             <h2 id={headingId} className="text-section mt-5 max-w-[22ch] text-graphite">
               Upload your jewellery. See it{" "}
               <span className="serif-accent text-champagne">professionally photographed.</span>
@@ -414,7 +414,7 @@ export function TryOpifica() {
           <div className="md:col-span-5">
             <p className="text-graphite/80 md:text-right md:text-[15px] md:leading-relaxed">
               Turn an ordinary phone photograph into a polished, catalogue-ready product image.
-              OPIFICA isolates the piece, removes simple stands and supports, refines the lighting and
+              OPIFIC isolates the piece, removes simple stands and supports, refines the lighting and
               presents it against a professional background — while preserving the identity of the
               original jewellery.
             </p>
@@ -608,8 +608,8 @@ export function TryOpifica() {
                 <span aria-hidden>→</span>
               </button>
               <p className="mt-3 text-[12px] text-muted-graphite">
-                Your photograph is processed by the same OPIFICA Studio pipeline used in the app.
-                Results shown here are refined by AI — always confirm final imagery in OPIFICA Studio.
+                Your photograph is processed by the same OPIFIC Studio pipeline used in the app.
+                Results shown here are refined by AI — always confirm final imagery in OPIFIC Studio.
               </p>
             </div>
           </div>
@@ -750,7 +750,7 @@ export function TryOpifica() {
                     <p className="mt-2 text-[13px] leading-relaxed text-muted-graphite">
                       The background, lighting and presentation have been refined while preserving the
                       identity of the original jewellery. AI-refined result — always confirm final
-                      imagery in OPIFICA Studio.
+                      imagery in OPIFIC Studio.
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-3">
@@ -759,7 +759,7 @@ export function TryOpifica() {
                       onClick={continueToOpifica}
                       className="inline-flex items-center gap-2 rounded-full bg-obsidian px-5 py-2.5 text-[12px] uppercase tracking-[0.14em] text-ivory hover:bg-graphite"
                     >
-                      Continue creating with OPIFICA
+                      Continue creating with OPIFIC
                       <span aria-hidden>→</span>
                     </button>
                     <button
@@ -940,7 +940,7 @@ function BeforeAfter({
       onTouchMove={(e) => updateFromClientX(e.touches[0].clientX)}
     >
       {/* After (bottom layer) */}
-      <img src={afterSrc} alt="OPIFICA result" className="absolute inset-0 h-full w-full object-contain" />
+      <img src={afterSrc} alt="OPIFIC result" className="absolute inset-0 h-full w-full object-contain" />
       {/* Before (clipped) */}
       <div
         className="absolute inset-0 overflow-hidden"
@@ -961,7 +961,7 @@ function BeforeAfter({
           inverse ? "bg-champagne text-obsidian" : "bg-champagne text-obsidian"
         }`}
       >
-        OPIFICA · {finishLabel}
+        OPIFIC · {finishLabel}
       </span>
       {/* Slider handle */}
       <div

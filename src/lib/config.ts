@@ -141,7 +141,7 @@ export const VALUE_ESTIMATOR_CONFIG = {
       stages: ["Brief", "Set-up", "Shoot", "Edit", "Grade"],
     },
   ],
-  /** The OPIFICA side of the comparison matrix — same for every output. */
+  /** The OPIFIC side of the comparison matrix — same for every output. */
   opifica: {
     people: "One connected workflow",
     equipment: "iPhone or existing source image",
