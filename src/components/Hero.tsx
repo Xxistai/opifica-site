@@ -29,8 +29,8 @@ export function Hero() {
           </Reveal>
           <Reveal delay={0.16}>
             <p className="mt-7 max-w-[46ch] text-[17px] leading-[1.65] text-ivory/72 md:text-[19px]">
-              Bring one piece. Turn it into the product imagery, campaign content and client-ready
-              material it needs to sell.
+              Research, design, photography, campaigns, quotations, costing and 3D — the whole
+              life of a piece, in one studio built for jewellers.
             </p>
           </Reveal>
           <Reveal delay={0.24}>

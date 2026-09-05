@@ -4,7 +4,7 @@ import { track } from "../lib/analytics";
 import { Wordmark } from "./Logo";
 
 const NAV = [
-  { label: "How it works", href: "#how-it-works" },
+  { label: "The platform", href: "#how-it-works" },
   { label: "Value", href: "#value" },
   { label: "Pricing", href: "#pricing" },
 ];

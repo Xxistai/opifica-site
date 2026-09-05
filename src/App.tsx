@@ -1,8 +1,7 @@
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { SmallJeweller } from "./components/SmallJeweller";
-import { Bottlenecks } from "./components/Bottlenecks";
-import { OneWorkflow } from "./components/OneWorkflow";
+import { Platform } from "./components/Platform";
 import { TryOpifica } from "./components/TryOpifica";
 import { CostComparison } from "./components/CostComparison";
 import { Pricing } from "./components/Pricing";
@@ -22,8 +21,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <SmallJeweller />
-        <Bottlenecks />
-        <OneWorkflow />
+        <Platform />
         <TryOpifica />
         <CostComparison />
         <Pricing />
