@@ -77,6 +77,10 @@ export function Footer() {
             ))}
           </div>
         </div>
+        <p className="mt-10 text-[13px] leading-relaxed text-ivory/55">
+          OPIFIC PTE LTD (UEN 202645899N). Registered office: 68 Circular Road,
+          #02-01, Singapore 049422.
+        </p>
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-hair-dark pt-7">
           <p className="text-[13px] text-ivory/40">© 2026 OPIFIC.ai</p>
           <a
@@ -107,3 +111,4 @@ export function Footer() {
     </footer>
   );
 }
+
